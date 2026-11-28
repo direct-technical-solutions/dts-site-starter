@@ -10,24 +10,13 @@ GitHub template repository: a new site is created with "Use this template", whic
 fresh history. The starter itself is never deployed; it is checked and tested like any site, on
 every pull request and weekly.
 
-## Starting a site from it
+## The guides
 
-The handbook's chapter 7 has the order (classify the site, create its accounts, then its
-repository). In the new repository:
-
-1. Record the starter release it was created from in `records/starter.md` (the tag, for example
-   `v0.1.0`).
-2. Fill in every "To fill in" in `CLAUDE.md`, `docs/SITE_SPECIFIC_ROUTINES.md` and
-   `records/README.md`.
-3. Give the site its own names: `site.json`'s `slug`, `devSiteTitle`, `theme` and
-   `namesSharedCodeMustNotUse`, the theme's folder under `themes/` and its `style.css` header,
-   and `composer.json`'s `name`.
-4. Install the tools (the command in the tools' `README.md`), then run `bin/dev-site`,
-   `bin/check` and `bin/test`.
-5. Replace the site layer (below) with the site's own look, logo, wording and facts, and the
-   test pages in `tests/dev-content/` with the site's own pages.
-6. Protect `main` on GitHub as this repository's is (`check / check` and `check / dev-site`
-   required, squash merges only).
+- `docs/STARTING_A_SITE.md`: from "Use this template" to a new site whose checks all pass.
+- `docs/GITHUB_SETTINGS.md`: the repository's settings on GitHub, and how to set and check them.
+- `docs/DEVELOPER_GUIDE.md`: for a developer new to a site: how to run it, and how a change
+  reaches live.
+- `docs/FIRST_CONTENT.md`: a new site's real pages and photos, from planning them to launch.
 
 ## What is here
 

@@ -54,6 +54,8 @@ The places code passes through, in order:
 - `tests/dev-content/`: the dev site's test pages' text; `tests/browser/`: the site's own browser
   tests, if any; `tests/checks/`: the site's own extra checks, if any.
 - `records/`: the site's records (`records/README.md`).
+- The guides, in `docs/`: `STARTING_A_SITE.md` (followed first, when the site is new),
+  `GITHUB_SETTINGS.md`, `DEVELOPER_GUIDE.md` and `FIRST_CONTENT.md`.
 - `docs/ROUTINES.md`: the recurring care of the site, the same for every DTS site; each site
   detail it links is a heading in `docs/SITE_SPECIFIC_ROUTINES.md`, and `bin/check` keeps the two
   in step.
@@ -62,8 +64,8 @@ The places code passes through, in order:
 
 What each command checks or does, in full: `docs/TOOLS.md`. The scripts need Docker and `jq`
 (`bin/deploy` also `git`, `gh`, `rsync`, `ssh`, `curl`, `flock`); they read the site's facts from
-`site.json`. Ports: to fill in (a block of 100 not used by another site on the computer, in
-`.env`).
+`site.json`. Ports: the dev site on 10102 and its mail inbox on 10103 (`.env`), the same for
+every site, so one dev site runs at a time.
 
 - `bin/dev-site`: builds the dev site from nothing (an empty database each run).
 - `bin/test`: the scenario checks and the browser tests against the dev site.
