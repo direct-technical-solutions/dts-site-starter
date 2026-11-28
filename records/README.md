@@ -23,7 +23,7 @@ private, so everything stays here.
 | Incident notes | `incidents/<date>-<what>.md` | What happened, the cause, the fix, what changes, without personal data | chapter 5 | here, once nothing is left open |
 | Monthly reports | `reports/<year>-<month>.md` | The report as sent to the customer; also the site's uptime record | chapter 10, chapter 5 (H21) | here (a customer's site only) |
 | Decisions the customer made | `customer-decisions.md` | Choices left to the customer (a Google Business Profile, a service needing Application Passwords), with the date | chapter 10, chapter 12, 4.7 | here |
-| Starter version | `starter.md` | The `dts-site-starter` release the site was created from | template plan T4 | here |
+| Starter version | `starter.md` | The `dts-site-starter` release the site was created from | chapter 7 | here |
 | Settings record | `settings.md` | Settings made by hand (WordPress, the host, outside services), each with its date and reason | chapter 2 | private folder |
 | Hosting record | `hosting.md` | The domain, DNS, hosting account and outside services the site uses, and their renewal dates | chapter 2 | private folder |
 | Takeover record | `takeover/` | A takeover's evaluation, inventory and content list | chapter 8, H37 | private folder |

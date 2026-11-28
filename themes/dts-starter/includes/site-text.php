@@ -1,9 +1,8 @@
 <?php
 /**
- * The site's own text for the shared code, the part of the theme's code a new site replaces
- * (template plan 1.6b, T13). Only translated text is here, since it needs PHP's __(); the site's
- * other facts are settings, in the theme's site-facts.json (template plan 2.4b-2, T31). The
- * starter's is a neutral default; a site writes its own.
+ * The site's own text for the shared code, the part of the theme's code a new site replaces.
+ * Only translated text is here, since it needs PHP's __(); the site's other facts are settings,
+ * in the theme's site-facts.json. The starter's is a neutral default; a site writes its own.
  *
  * @package dts-theme
  */
