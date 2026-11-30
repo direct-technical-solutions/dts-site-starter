@@ -30,7 +30,7 @@ and the domain's renewal are managed.
 To fill in: the sender address and the mail service sending it; where the form's mail arrives;
 how long the mail service keeps its records.
 
-## Booking form
+## Contact form
 
 To fill in: the page that holds the contact form (Contact Form 7). In the starter it is the
 Contact page, `/contact/`.

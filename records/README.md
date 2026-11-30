@@ -1,6 +1,6 @@
 # The site's records
 
-*In this file "the user" is the owner of DTS, who runs the site, and "Claude" is the assistant.*
+*In this file "the user" is the person Claude works with, and "Claude" is the assistant.*
 
 What the DTS Operations Handbook keeps "in the site's records" (chapter 7, "A site's records";
 H99): written down as the site is built and run, kept with its code so it has a history and goes

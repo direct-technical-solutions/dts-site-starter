@@ -37,15 +37,17 @@ every pull request and weekly.
 - `CLAUDE.md`: the project's rules for working with Claude, with the handbook section to fill
   in; `.claude/agents/`: the project's subagents.
 - `themes/dts-starter/`: the starter's full child theme. Two kinds of files:
-  - **The shared theme files** (the component stylesheets, the scripts, `functions.php`, the
-    page templates, the video carousel pattern, the grain picture): this theme is their master
+  - **The shared theme files** (the component stylesheets, the scripts, `functions.php` and the
+    PHP files in `includes/` (all but `site-text.php`, which is the site's), the page templates,
+    the video carousel pattern, the grain picture): this theme is their master
     copy. A change to them is made here, through a pull request, and then copied by hand into
     each site that wants it, where it is checked, tested and deployed; a site made from a
     template keeps no link to it. No `screenshot.png`: each new site makes its own once its
     pages exist.
   - **The site layer,** the files listed in the tools' `tools/site-layer-files.txt`, plus the
-    logo in `assets/images/`, each replaced by a new site's own and left as it is when a shared
-    change is copied:
+    logo and the site's own pictures in `assets/images/` (`grain.png` is shared), each made the
+    new site's own (`theme.json` by changing its values, keeping its templates, parts and
+    tokens) and left as it is when a shared change is copied:
     - `theme.json`: the palette below and every design token the components read.
     - `style.css`: the theme's name and description, which a new site changes, and its
       `Version`, raised with every change to `patterns/`.
@@ -81,11 +83,11 @@ controls and focus rings. The tightest is the muted text on the placeholder pane
 | Text (`contrast`) | `#1b1f24` | on the page / on the light gray panel | 16.56 / 15.03 |
 | Paragraphs (`contrast-soft`) | `#3a4048` | on the page / on the light gray panel | 10.46 / 9.50 |
 | Accent (`accent-1`) | `#1d5fc2` | white button label on it | 6.06 |
-| | | white label at the button highlight's top edge (`#2f6cc7`) | 5.15 |
-| | | white label on its hover color (`#1951a5`) | 7.63 |
+| | | white label at the button highlight's top edge (`#2f6cc7`) | 5.13 |
+| | | white label on its hover color (`#1951a5`) | 7.60 |
 | | | as a focus ring or outline on the page / on the light gray panel | 6.06 / 5.50 |
 | Deep accent (`accent-2`) | `#163f7a` | the call to action: white text on it | 10.36 |
-| | | white text on the grain's brightest speck (`#1c447e`) | 9.62 |
+| | | white text on the grain's brightest speck (`#1c447e`) | 9.64 |
 | | | its button: deep blue label on white | 10.36 |
 | Links (`accent-3`) | `#1a55ad` | on the page / on the light gray panel | 7.13 / 6.47 |
 | Light gray (`accent-4`) | `#f2f4f7` | the features panel and form fields | |

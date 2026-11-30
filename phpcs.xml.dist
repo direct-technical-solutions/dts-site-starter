@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<ruleset name="dts-starter"
+<ruleset name="dts-site"
 	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 	xsi:noNamespaceSchemaLocation="vendor/squizlabs/php_codesniffer/phpcs.xsd">
 	<description>The site's PHP follows the WordPress Coding Standards.</description>
