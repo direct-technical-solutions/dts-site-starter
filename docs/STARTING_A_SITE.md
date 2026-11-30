@@ -33,7 +33,7 @@ Claude can do the other steps, asking the developer before each change, as the p
    ```markdown
    # Starter version
 
-   Created from dts-site-starter v0.1.0 (commit cbac7c1) on 2026-12-01.
+   Created from dts-site-starter v<version> (commit <commit>) on <date>.
    ```
 
    - The version is the starter's newest tag.
@@ -52,8 +52,8 @@ Change these from the starter's names to the site's:
 | `site.json` | `theme`: the theme folder's new name. |
 | `site.json` | `namesSharedCodeMustNotUse`: the site's own names and its host's. `bin/check` fails if any of them appears in the shared code. |
 | `themes/dts-starter/` | Rename the folder to the `theme` name. |
+| `tests/dev-content/home.html` | The theme folder's name in the picture's address (`/wp-content/themes/dts-starter/…`). |
 | The theme's `style.css` | `Theme Name` and `Description`. Leave `Text Domain` as `dts-theme`: it is the same in every site, so a shared change can be copied without renaming anything. |
-| `composer.json` and `site-packages/composer.json` | `name`. |
 | `CLAUDE.md` and `README.md` | The title. Rewrite the README so it describes the site, not the starter. |
 
 Every `site.json` field is explained in the tools' `tools/site-settings.md`.
@@ -64,7 +64,7 @@ Every `site.json` field is explained in the tools' `tools/site-settings.md`.
 in". Answer each one and remove the marker. This command finds them all:
 
 ```sh
-grep -rni "to fill in" CLAUDE.md docs records
+grep -ni "to fill in" CLAUDE.md docs/SITE_SPECIFIC_ROUTINES.md records/README.md
 ```
 
 If a line cannot be answered yet (for example, the host is not chosen), leave the marker and add
@@ -72,8 +72,10 @@ what it is waiting for.
 
 ## 4. Install the tools and build the dev site
 
-1. Install the tools with the command in the tools' `README.md`. Run it again after every change
-   to `composer.lock`.
+1. Install the tools with the command in the
+   [tools' `README.md`](https://github.com/direct-technical-solutions/dts-site-tools#using-them-in-a-site).
+   Run it again after every change to `composer.lock`. The version this site pins is in
+   `vendor/dts/site-tools/README.md` once installed.
 2. Run `bin/dev-site`. It builds the dev site from nothing. The first time, it also creates
    `.env`, the dev site's settings with random passwords. `.env` is never committed.
    - Dev site: http://localhost:10102
@@ -104,14 +106,14 @@ wants to see them.
 
 The theme has two kinds of files.
 
-**The site layer** belongs to this site. Replace each file with the site's own:
+**The site layer** belongs to this site. Make each file the site's own:
 
 | File | What it holds |
 |---|---|
-| `theme.json` | The colors, fonts and spacing. |
+| `theme.json` | The colors, fonts and spacing. Change their values; keep its page templates, template parts and the design tokens the shared stylesheets read (each name stays, only its value changes). |
 | `style.css` | The theme's name and description (step 2). Raise its `Version` with every change to `patterns/`, or staging and live can show the old patterns for up to 30 minutes. |
 | `parts/header.html`, `parts/footer.html`, `parts/call-to-action.html` | The header, the footer and the call to action. |
-| `patterns/site-logo.php` and the pictures in `assets/images/` | The logo and the site's other pictures. |
+| `patterns/site-logo.php`, and the logo and the site's own pictures in `assets/images/` (`grain.png` there is shared) | The logo and the site's other pictures. |
 | `site-facts.json` | The site's facts: old addresses to redirect, the organization's type, the towns it serves, and outside sources the pages may load. Each entry has a `reason`. |
 | `includes/site-text.php` | The link example in the editing guide in the admin. |
 
@@ -129,17 +131,18 @@ Then:
 - Change the contact form in `config/` if the site needs other fields. The shared tests need
   required fields "Your name" and "Your email", a "Send" button, every other field optional, and a
   mail that names the sender's name and address.
-- Build the real content as `docs/FIRST_CONTENT.md` describes.
 
-## 7. Before the first deploy
+## 7. The host and the first deploy
 
-1. **(developer)** Create the site at its host (handbook chapter 7, step 5, and chapter 2), with a
-   staging site if the site has one.
-2. Add the `deploy` section to `site.json`: the live site's address and its short host name in
-   the developer's SSH settings, and the same for the staging site if there is one
-   (`tools/site-settings.md`, "deploy").
-3. **(developer)** Deploy with `bin/deploy staging`, then `bin/deploy live` (`docs/ROUTINES.md`,
-   "Deploying").
-4. Finish chapter 7's step 6: the uptime monitor, the activity log, the monthly routine, the
-   backups, and the status sheet `records/status.md`. From then on `bin/check` makes sure the
-   status sheet stays complete.
+**(developer)** Create the site at its host (handbook chapter 7, step 5, and chapter 2), with a
+staging site if it has one, and set up the place where the content is built, as
+`docs/FIRST_CONTENT.md` step 4 says for the site's case: a new address (the future live site,
+behind a password) or a site replacing one already live (a temporary preview). That step adds the
+`deploy` section to `site.json` and deploys.
+
+## 8. The real content and the launch
+
+Build the real content and launch the site as `docs/FIRST_CONTENT.md` describes. Its last part
+finishes chapter 7's step 6: the uptime monitor, the activity log, the monthly routine, the
+backups, and the status sheet `records/status.md`. From then on `bin/check` makes sure the status
+sheet stays complete.

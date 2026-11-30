@@ -53,12 +53,18 @@ Before a page is written, it gets an entry in the site's search record, `records
    (home, login, admin, the REST API, `xmlrpc.php`) must ask for the password (3.9).
 2. In WordPress, Settings, then Reading: tick "Discourage search engines from indexing this
    site" (9.5).
-3. In `site.json`, set `deploy.live.isBehindPassword` to `true`, and put the password's login in
-   `.env` as `LIVE_CHECK_USER` and `LIVE_CHECK_PASSWORD`, so the page check can get in.
-4. Deploy the code with `bin/deploy live`.
+3. In `site.json`, add the `deploy` section (`tools/site-settings.md`, "deploy"), with
+   `deploy.live.isBehindPassword` set to `true`, and put the password's login in `.env` as
+   `LIVE_CHECK_USER` and `LIVE_CHECK_PASSWORD`, so the page check can get in.
+4. Deploy the code (`docs/ROUTINES.md`, "Deploying"): where the site has a staging site,
+   `bin/deploy staging` first, then `bin/deploy live` (live accepts only the commit staging
+   runs); otherwise `bin/deploy live`. The first deploy to a place ends with its page check
+   failing, because a copy cannot activate anything: activate the theme and the plugins it names
+   as new, then run the same `bin/deploy` again, whose page check must pass.
 
 **On a temporary preview** (a site replacing one already live): the same four steps, for a
-separate preview site at the host. It is set up in `site.json` as `deploy.staging`.
+separate preview site at the host, set up in `site.json` as `deploy.live`, behind its password.
+Until launch nothing in `site.json` points at the old live site, so no deploy can reach it.
 
 ## 5. Build the pages
 
@@ -93,14 +99,30 @@ Their approval is kept in writing; an email reply is enough.
 
 **A site replacing one already live:**
 
-1. On the preview, Tools, then Export: all content.
-2. On live, Tools, then Import: the export file. Photos cannot be fetched from a
-   password-protected preview, so they are uploaded to live by hand.
-3. Live's own settings are set by hand: the SEO plugin, the site icon, the contact form's keys
-   and addresses, mail, the security plugin.
-4. Every old address that changes is redirected to its new one (chapter 12, 9.4), through
-   `site-facts.json`'s old addresses.
-5. The preview is removed, with its `deploy.staging` section in `site.json`.
+The launch is done in one sitting, at a quiet hour, after a fresh backup of live (the host's
+backup, handbook chapter 4), so the old site runs only briefly with its plugins replaced, and the
+launch can be undone.
+
+1. The real live server is set up for deploys as any place is (handbook chapter 2): the deploy
+   key with a folder for each plugin and the theme, `deploy-note` and `php-log`. Otherwise
+   `bin/deploy` refuses.
+2. In a pull request: `deploy.live`'s `sshHost` and `address` change from the preview to the
+   real live server, and `isBehindPassword` is removed; every old address that changes is
+   redirected to its new one (chapter 12, 9.4), through `site-facts.json`'s old addresses.
+   Merged once its checks pass. `LIVE_CHECK_USER` and `LIVE_CHECK_PASSWORD` are removed from
+   `.env`.
+3. Deploy: `bin/deploy staging` first where there is staging, then `bin/deploy live`. Plugins
+   the old site already has are replaced at once; one newer on live is refused unless lowered on
+   purpose with `--allow-lower <plugin>`. The new theme's folder is new on live, so the old site
+   keeps its look. The page check fails, as on every first deploy.
+4. On the preview, Tools, then Export: all content. On live, Tools, then Import: the export
+   file. Photos cannot be fetched from a password-protected preview, so they are uploaded to
+   live by hand.
+5. Activate the new theme and the plugins the deploy named as new. Live's own settings are set
+   by hand: the SEO plugin, the site icon, the contact form's keys and addresses, mail, the
+   security plugin.
+6. `bin/deploy live` again: the same commit; its page check must pass.
+7. The preview is removed at the host (nothing in `site.json` names it any longer).
 
 **Then, for both:**
 

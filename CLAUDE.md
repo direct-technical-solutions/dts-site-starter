@@ -39,16 +39,19 @@ The places code passes through, in order:
 
 - **The tools** (`dts-site-tools`): installed by Composer from `composer.lock` into
   `vendor/dts/site-tools/`, their commands into `bin/` (both ignored by git; the install command
-  is in the tools' `README.md`, and runs after a fresh clone and after each change to
-  `composer.lock`). Paths such as `tools/…`, `tests/e2e/`, `tests/scenario/` and `docs/TOOLS.md`
-  name files there. A change to them is made in the tools' own repository, never in `vendor/`.
+  is in the [tools' `README.md`](https://github.com/direct-technical-solutions/dts-site-tools#using-them-in-a-site),
+  the pinned version's copy is in `vendor/dts/site-tools/README.md`, and it runs after a fresh
+  clone and after each change to `composer.lock`). Paths such as `tools/…`, `tests/e2e/`,
+  `tests/scenario/` and `docs/TOOLS.md` name files there. A change to them is made in the tools'
+  own repository, never in `vendor/`.
 - `site.json`: the site's facts the tools read (its slug, theme, test pages and where `bin/deploy`
   copies to); no secrets. Its fields are explained in the tools' `tools/site-settings.md`.
 - `site-packages/`: the downloaded plugins, pinned by Composer.
 - `themes/<theme>/`: the site's child theme of Twenty Twenty-Five. Two kinds of files: the site
   layer (listed in the tools' `tools/site-layer-files.txt`, plus the site's own pictures in
-  `assets/images/`), which is this site's own; and the shared theme files, copied from
-  `dts-site-starter`, whose theme is their master copy. A change to a shared file is made in the
+  `assets/images/`; `grain.png` there is shared), which is this site's own; and the shared theme
+  files, copied from `dts-site-starter`, whose theme is their master copy. A change to a shared
+  file is made in the
   starter first, then copied here by hand, checked, tested and deployed.
 - `config/`: the contact form (Contact Form 7) the dev site builds, and its messages.
 - `tests/dev-content/`: the dev site's test pages' text; `tests/browser/`: the site's own browser
@@ -75,6 +78,10 @@ every site, so one dev site runs at a time.
 - `bin/accessibility-scan <address>`: axe and alt text on every page; monthly against live.
 - `bin/tools-pin`: writes the site's three workflows for the tools release `composer.lock`
   installs; run after each tools update, on its branch.
+- `bin/screenshots previews|baseline|compare`: a before/after check of the look with real
+  content, for restyling; local only, never a gate.
+- `bin/versions-check`: the dev site's pinned parent theme against WordPress.org, and
+  Dependabot's plugin updates; run weekly by `versions.yml`.
 - `docker compose stop` / `start` keep the dev site; `docker compose down -v` deletes its data,
   and Claude runs it only when the user asks.
 
@@ -100,7 +107,7 @@ every site, so one dev site runs at a time.
 - **The theme's JavaScript:** `~/.claude/TYPESCRIPT_STANDARDS.md`, type-checked and linted by
   `bin/check`. Browser tests are held to clarity: every failure message names what failed.
 - **CSS:** Stylelint in `bin/check`.
-- **Bash** (`tests/checks/`, `tests/dev-setup.sh`): ShellCheck in `bin/check`.
+- **Bash** (`tests/checks/`, `tests/dev-setup.sh`, if any): ShellCheck in `bin/check`.
 
 ## Project rules
 

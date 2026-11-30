@@ -1,5 +1,5 @@
 {
-    "name": "dts/site-starter",
+    "name": "dts/site",
     "description": "The site's tools (dts-site-tools: checks, tests, deploy), pinned to one release; they run on the developer's computer and in CI and are never deployed. The site's plugins are in site-packages/.",
     "type": "project",
     "license": "GPL-2.0-or-later",
