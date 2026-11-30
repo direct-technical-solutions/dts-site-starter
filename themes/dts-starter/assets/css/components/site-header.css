@@ -175,7 +175,7 @@ header.wp-block-template-part:has(> .site-header) {
 
 /*
  * The menu: links a little bolder, with an underline in the accent color for the page being
- * shown (marked by functions.php) and for a link pointed at.
+ * shown (marked by includes/menu.php) and for a link pointed at.
  */
 .site-header .wp-block-navigation-item__content {
 	font-weight: 500;

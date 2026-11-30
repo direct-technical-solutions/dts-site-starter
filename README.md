@@ -37,8 +37,9 @@ every pull request and weekly.
 - `CLAUDE.md`: the project's rules for working with Claude, with the handbook section to fill
   in; `.claude/agents/`: the project's subagents.
 - `themes/dts-starter/`: the starter's full child theme. Two kinds of files:
-  - **The shared theme files** (the component stylesheets, the scripts, `functions.php`, the
-    page templates, the video carousel pattern, the grain picture): this theme is their master
+  - **The shared theme files** (the component stylesheets, the scripts, `functions.php` and the
+    PHP files in `includes/` (all but `site-text.php`, which is the site's), the page templates,
+    the video carousel pattern, the grain picture): this theme is their master
     copy. A change to them is made here, through a pull request, and then copied by hand into
     each site that wants it, where it is checked, tested and deployed; a site made from a
     template keeps no link to it. No `screenshot.png`: each new site makes its own once its
