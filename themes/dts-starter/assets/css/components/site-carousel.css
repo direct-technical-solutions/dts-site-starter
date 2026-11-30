@@ -34,8 +34,8 @@
 
 	/*
 	 * In browsers without the native buttons (Firefox, Safari) the scrollbar is the only visible
-	 * sign that the row moves sideways: Firefox's default one was easy to miss on a dark page, and
-	 * a green one was too loud. A soft gray thumb on the dark track is visible
+	 * sign that the row moves sideways: Firefox's default one was easy to miss, and one in the
+	 * accent color was too loud. A muted gray thumb on a light gray track is visible
 	 * (well above 3:1) without competing with the buttons.
 	 */
 	scrollbar-color: var(--wp--preset--color--accent-6) var(--wp--preset--color--accent-5);
@@ -86,8 +86,8 @@
 
 /*
  * Native previous/next buttons, over the row's left and right edges, where supported: quiet dark
- * discs that turn green only when pointed at, like the outlined buttons, so green stays for the
- * page's main action (green arrows were too loud).
+ * discs that take the accent color only when pointed at, like the outlined buttons, so the
+ * accent stays for the page's main action (arrows in the accent color were too loud).
  */
 .site-carousel::scroll-button(*) {
 	position: absolute;

@@ -90,9 +90,9 @@ test site. Site details:
 
 Steps 1-3 run on live (on a site not yet live, on staging).
 
-1. **Booking test:** on the site's form, send a request with the user's own name, an email
+1. **Contact form test:** on the site's form, send a request with the user's own name, an email
    address of the user's, and the message "monthly test" (site details:
-   [Booking form](SITE_SPECIFIC_ROUTINES.md#booking-form)).
+   [Contact form](SITE_SPECIFIC_ROUTINES.md#contact-form)).
 2. **It arrives:** within a few minutes, in the inbox the form sends to (site details:
    [Mail](SITE_SPECIFIC_ROUTINES.md#mail)). If not, see "If the test fails" below.
 3. **Delete the test email.** Never click its "Unsubscribe" link or "Report spam": either one puts

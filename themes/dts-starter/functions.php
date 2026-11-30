@@ -122,10 +122,10 @@ function dtstheme_register_component_style( string $block_name, string $componen
 add_action( 'init', 'dtstheme_register_component_styles' );
 
 /**
- * Loads the form stylesheet on pages with a form only (see dtstheme_page_has_booking_form()).
+ * Loads the form stylesheet on pages with a form only (see dtstheme_page_has_contact_form()).
  */
 function dtstheme_enqueue_form_style(): void {
-	if ( ! dtstheme_page_has_booking_form() ) {
+	if ( ! dtstheme_page_has_contact_form() ) {
 		return;
 	}
 	wp_enqueue_style( 'dtstheme-form', get_theme_file_uri( DTSTHEME_FORM_STYLESHEET ), array(), dtstheme_asset_version( DTSTHEME_FORM_STYLESHEET ) );
@@ -197,8 +197,8 @@ function dtstheme_make_carousel_focusable( string $block_content ): string {
 add_filter( 'render_block_core/group', 'dtstheme_make_carousel_focusable' );
 
 /**
- * Names each carousel after a heading directly above it, so screen readers announce "Rock" or
- * "Country" instead of the same "Videos" for every carousel on the page (one carousel
+ * Names each carousel after a heading directly above it, so screen readers announce "Tutorials" or
+ * "Interviews" instead of the same "Videos" for every carousel on the page (one carousel
  * needs no heading, several may each have one). The carousel is linked to the heading
  * (aria-labelledby), which takes precedence over its own label; a carousel without a heading above
  * it keeps that label. Applied to the page's content as rendered, since a block does not know its
@@ -326,27 +326,27 @@ function dtstheme_add_outside_sources( array $outside_sources, array $site_sourc
 }
 
 /**
- * Tells whether the page being shown has the booking form.
+ * Tells whether the page being shown has the contact form.
  *
  * Contact Form 7 and Cloudflare's script otherwise load on every page, which slows pages without a
  * form and sends visitors who never see one to Cloudflare (handbook 12, 8.4, 10.2).
  *
  * @return bool True on a page with the form.
  */
-function dtstheme_page_has_booking_form(): bool {
+function dtstheme_page_has_contact_form(): bool {
 	return is_singular() && has_shortcode( (string) get_post_field( 'post_content' ), 'contact-form-7' );
 }
-add_filter( 'wpcf7_load_js', 'dtstheme_page_has_booking_form' );
-add_filter( 'wpcf7_load_css', 'dtstheme_page_has_booking_form' );
+add_filter( 'wpcf7_load_js', 'dtstheme_page_has_contact_form' );
+add_filter( 'wpcf7_load_css', 'dtstheme_page_has_contact_form' );
 
 /**
- * Removes Cloudflare's script from pages without the booking form.
+ * Removes Cloudflare's script from pages without the contact form.
  *
  * Contact Form 7's own loading filters do not cover this script. It runs at priority 11 because the
  * plugin adds the script at the default 10.
  */
 function dtstheme_remove_turnstile_script_without_form(): void {
-	if ( ! dtstheme_page_has_booking_form() ) {
+	if ( ! dtstheme_page_has_contact_form() ) {
 		wp_dequeue_script( 'cloudflare-turnstile' );
 	}
 }
