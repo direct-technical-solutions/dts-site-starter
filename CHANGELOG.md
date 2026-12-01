@@ -8,6 +8,28 @@ change (its own copy of a file it started from). The format follows
 [Semantic Versioning](https://semver.org/), where below 1.0 a minor version may change what a
 site has to do.
 
+## [0.3.1] - 2026-11-30
+
+The tools 0.8.1, and two shared comments that named the starter's light look.
+
+**Raise the tools** to 0.8.1 as `docs/DEVELOPER_GUIDE.md`'s "A pin can be raised by hand" says:
+the version in `composer.json`, `composer update dts/site-tools`, then `bin/tools-pin` and
+`bin/dev-site`. Nothing else in the site has to change.
+
+**Copy:** the shared theme files `assets/css/components/site-header.css` and `site-carousel.css`
+(comments only). The theme's `Version` stays: no pattern changed.
+
+### Changed
+
+- The tools are 0.8.1, and the workflows call 0.8.1. A first deploy whose page check fails now
+  says what comes next (activate the theme and the plugins named as new, then run it again);
+  a site without a contact form passes `bin/test`, the form's tests left out and named; and
+  `bin/dev-site` names a missing form mail or messages file, where before the form got an empty
+  mail setting or the build stopped without saying why.
+- The comments in `site-header.css` and `site-carousel.css` name no color, since a site's look
+  may be dark. The scrollbar comment names the palette's `accent-6` thumb on its `accent-5`
+  track, which a site keeps at least 3:1 apart (4.60:1 on the starter).
+
 ## [0.3.0] - 2026-11-30
 
 The starter read as a whole before the first site is created from it. A site carrying this over
@@ -110,6 +132,7 @@ changed; a site that keeps copies of them copies them again.
   the PHP checkers' settings, `docs/ROUTINES.md` with a blank `docs/SITE_SPECIFIC_ROUTINES.md`,
   `records/README.md`, a project `CLAUDE.md` to fill in, and this repository's license.
 
+[0.3.1]: https://github.com/direct-technical-solutions/dts-site-starter/releases/tag/v0.3.1
 [0.3.0]: https://github.com/direct-technical-solutions/dts-site-starter/releases/tag/v0.3.0
 [0.2.0]: https://github.com/direct-technical-solutions/dts-site-starter/releases/tag/v0.2.0
 [0.1.0]: https://github.com/direct-technical-solutions/dts-site-starter/releases/tag/v0.1.0
